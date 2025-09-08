@@ -1,0 +1,222 @@
+/* Base styling */
+html, body {
+  margin: 0;
+  padding: 0;
+  scroll-behavior: smooth;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #121212;
+  color: #fff;
+}
+
+/* Section container styling */
+.section {
+  position: relative;
+  padding: 100px 0;
+  display: block;
+  opacity: 1;
+  transition: opacity 0.8s ease-in-out;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  z-index: 1;
+  color: white;
+  min-height: 100vh;
+}
+
+.section.visible {
+  display: block;
+  opacity: 1;
+}
+
+.section::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to bottom, rgba(0,0,0,0.3), rgba(0,0,0,0.4));
+  z-index: -1;
+}
+
+/* Background images */
+#home {
+  background-image: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e');
+}
+
+#about {
+  background-image: url('https://images.unsplash.com/photo-1525547719571-a2d4ac8945e2?q=80&w=764&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+#portfolio {
+  background-image: url('https://images.unsplash.com/photo-1593642532973-d31b6557fa68');
+}
+
+#contact {
+  background-image: url('https://images.unsplash.com/photo-1519389950473-47ba0277781c');
+}
+
+/* Section text styles */
+.section h1,
+.section h2,
+.section p,
+.section li,
+.section a {
+  color: #f1f1f1;
+  text-shadow: 0 2px 5px rgba(0, 0, 0, 0.8);
+}
+
+.section h1 {
+  font-size: 3rem;
+  margin-bottom: 20px;
+}
+
+.section h2 {
+  font-size: 2.5rem;
+  margin-bottom: 30px;
+}
+
+.section p,
+.section li {
+  font-size: 1.1rem;
+  line-height: 1.6;
+}
+
+.section ul {
+  padding-left: 0;
+  list-style: none;
+}
+
+/* Navbar styles */
+.navbar {
+  background-color: #1f1f1f !important;
+  z-index: 1000;
+}
+
+.navbar-brand {
+  font-weight: bold;
+  font-size: 1.4rem;
+  color: #fff !important;
+}
+
+.navbar-nav .nav-link {
+  color: #ddd !important;
+  margin-left: 15px;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.navbar-nav .nav-link:hover {
+  color: #6c63ff !important;
+}
+
+.navbar-nav .nav-link.active {
+  font-weight: bold;
+  color: #ffc107 !important;
+}
+
+/* Link styling */
+a {
+  color: #ffc107;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* Text box styling */
+.text-box {
+  background: rgba(0, 0, 0, 0.6);
+  padding: 30px 40px;
+  border-radius: 12px;
+  max-width: 600px;
+  color: #f1f1f1;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+  text-align: center;
+  line-height: 1.6;
+  position: relative; /* for draggable */
+  cursor: grab;
+}
+
+/* Text box headers */
+.text-box h1, .text-box h2 {
+  font-weight: 700;
+  color: #ffc107;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  font-family: 'Segoe UI Semibold', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.text-box h1 {
+  font-size: 2.8rem;
+  margin-bottom: 20px;
+}
+
+.text-box h2 {
+  font-size: 2.2rem;
+  margin-bottom: 20px;
+}
+
+/* Paragraphs in text box */
+.text-box p {
+  font-size: 1.1rem;
+  margin-bottom: 15px;
+  color: #f1f1f1;
+}
+
+/* Links in text box */
+.text-box a {
+  color: #ffc107;
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1.5px solid transparent;
+  transition: border-bottom 0.3s ease;
+}
+
+.text-box a:hover {
+  border-bottom: 1.5px solid #ffc107;
+  text-decoration: none;
+}
+
+/* Responsive tweaks */
+@media (max-width: 768px) {
+  .section {
+    padding: 50px 15px;
+    min-height: auto;
+  }
+
+  .text-box {
+    max-width: 90vw;
+    padding: 20px;
+    margin: 0 auto;
+    text-align: left;
+  }
+
+  .section.d-flex {
+    display: block !important;
+    padding-top: 30px;
+    padding-bottom: 30px;
+  }
+
+  .section h1 {
+    font-size: 2.2rem;
+  }
+
+  .section h2 {
+    font-size: 1.8rem;
+  }
+
+  .section p,
+  .section li {
+    font-size: 1rem;
+  }
+
+  .navbar-nav .nav-link {
+    margin-left: 0;
+    padding: 10px;
+  }
+}
